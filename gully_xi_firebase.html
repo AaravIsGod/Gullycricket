@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>GULLY XI — Street Cricket, Sorted.</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#26364d;--text:#f4f7fb;--muted:#91a1b7;--lime:#b8f36b;--cyan:#55d6e8;--red:#ff7272;--gold:#ffd36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#19344c 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}.wrap{max-width:1100px;margin:auto;padding:22px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--lime),#6dbb55);color:#102012;display:grid;place-items:center;font-weight:1000;font-size:19px;box-shadow:0 8px 28px #9ce65b30}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.pill{border:1px solid #3d536c;background:#112238;color:var(--cyan);padding:8px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero{margin:18px 0 22px}.eyebrow{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:2.5px}.hero h2{font-size:clamp(30px,6vw,52px);line-height:1.02;letter-spacing:-2px;margin:10px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.55}
+.card{background:linear-gradient(145deg,#132139,#0e1727);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 18px 45px #0003}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.section-title h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px;margin:0 0 7px}.field input,.field select,.player-input{width:100%;background:#091321;border:1px solid #2a3c55;border-radius:11px;padding:12px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--lime)}.players{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{background:#1a2a40;border:1px solid #334a65;padding:7px 10px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:8px}.chip button{background:transparent;color:#a8b7c9;font-size:16px;padding:0}.addrow{display:flex;gap:8px}.addrow input{flex:1;min-width:0}.btn{padding:12px 16px;border-radius:12px;background:#20334c;font-weight:850;font-size:13px;transition:.18s}.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.primary{background:var(--lime);color:#10200e}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.danger{background:#4b2029;color:#ffb0b0}.full{width:100%;margin-top:15px}.setup-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+.hidden{display:none!important}.match-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.live{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:1.5px}.score-hero{background:linear-gradient(120deg,#1b3445,#132238 55%,#18283d);border:1px solid #35516a;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}.score-hero:after{content:"XI";position:absolute;right:15px;top:-26px;font-size:130px;font-weight:1000;color:#ffffff08;pointer-events:none}.innings-label{font-size:11px;color:var(--cyan);letter-spacing:1.5px;font-weight:900}.bigscore{font-size:clamp(42px,9vw,66px);font-weight:950;letter-spacing:-3px;margin:6px 0 0}.bigscore span{font-size:22px;color:#aebdd0;letter-spacing:0}.overs{color:#c2cedc;font-size:13px}.score-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:#b7c6d8;font-size:12px}.score-meta b{color:white}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.teambox{background:#101c2e;border:1px solid var(--line);border-radius:15px;padding:14px}.teambox.active{border-color:var(--lime);box-shadow:inset 0 0 0 1px #b8f36b30}.teamname{font-size:12px;color:var(--muted);font-weight:800}.teamscore{font-size:23px;font-weight:900;margin-top:5px}.teamplayers{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.runbtn{padding:17px 5px;border-radius:14px;background:#1b2d45;border:1px solid #344a65;font-size:22px;font-weight:950}.runbtn small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted);margin-top:3px}.runbtn.four{background:#1d453c;border-color:#2c7760}.runbtn.six{background:#3b3c20;border-color:#77732e}.runbtn.wicket{background:#4b2029;border-color:#853d4b;color:#ffb0b0}.extras{display:flex;gap:8px;flex-wrap:wrap}.extras .btn{flex:1;min-width:100px}.panelgap{margin-top:14px}.feed{max-height:130px;overflow:auto;display:flex;gap:7px;flex-wrap:wrap}.ball{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#21334b;font-size:11px;font-weight:900}.ball.boundary{background:#245747;color:#baffdc}.ball.wicket{background:#572936;color:#ffb5b5}.result{text-align:center;padding:25px}.trophy{font-size:42px}.result h2{font-size:28px;margin:8px 0}.result p{color:var(--muted)}.footer{text-align:center;color:#65758a;font-size:10px;margin-top:28px;letter-spacing:1px}
+@media(max-width:650px){.wrap{padding:17px 13px 35px}.grid{grid-template-columns:1fr}.teams{gap:8px}.teambox{padding:11px}.controls{gap:7px}.runbtn{padding:14px 3px}.top{margin-bottom:20px}.card{padding:15px}}
+</style>
+
+<style>
+:root{
+ --bg:#080b1d;--panel:#151a35;--panel2:#20264a;--line:#3b4270;
+ --text:#fbfbff;--muted:#aeb5d4;--lime:#c5ff4a;--cyan:#43e6ff;
+ --pink:#ff5cc8;--orange:#ff9b45;--gold:#ffe66d;--red:#ff637d;
+}
+body{
+ background:
+ radial-gradient(ellipse at 8% 8%,#602d8a55 0,transparent 32%),
+ radial-gradient(ellipse at 95% 18%,#087e9b55 0,transparent 30%),
+ radial-gradient(ellipse at 55% 100%,#5d2d9150 0,transparent 38%),
+ #080b1d;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.wrap{position:relative;max-width:1160px}
+.logo{background:linear-gradient(135deg,#e4ff69,#54f0c0 55%,#5bcaff);box-shadow:0 0 28px #8df4c955,0 8px 28px #0005;border-radius:16px}
+.brand h1{letter-spacing:3px;background:linear-gradient(90deg,#fff,#a6f7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{background:linear-gradient(90deg,#193d45,#26305b);border-color:#4c8b90;color:#baff7d;box-shadow:0 0 20px #3ce9bb1c}
+.hero{padding:24px 0 28px}
+.hero h2{font-size:clamp(39px,7vw,66px);letter-spacing:-2.8px;background:linear-gradient(100deg,#fff 5%,#b8faff 36%,#c7ff6a 70%,#ffb7e8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 45px #7a80ff22}
+.eyebrow{color:#c8ff68}
+.card{background:linear-gradient(145deg,#1b2144ed,#11172feF 65%,#1c1740ed);border:1px solid #525b8b;box-shadow:0 22px 60px #0005, inset 0 1px #ffffff12;backdrop-filter:blur(16px)}
+.section-title h3{letter-spacing:.2px}
+.field input,.field select,.player-input{background:#0c1230;border-color:#414a78;box-shadow:inset 0 1px 5px #0005}
+.field input:focus,.field select:focus{border-color:#a8ff70;box-shadow:0 0 0 3px #a8ff7020}
+.btn{background:linear-gradient(135deg,#34406d,#253052);border:1px solid #596492;box-shadow:0 5px 15px #0003}
+.primary{background:linear-gradient(100deg,#d7ff61,#77f0bd);color:#101b25;border:0;box-shadow:0 8px 24px #a8ff5c30}
+.primary:hover{box-shadow:0 10px 30px #a8ff5c55}
+.ghost{background:#151b37;border-color:#4b527c}
+.chip{background:linear-gradient(120deg,#26365c,#27304d);border-color:#56648b;color:#e7edff}
+.score-hero{background:radial-gradient(circle at 90% 0,#31d6d744,transparent 35%),linear-gradient(120deg,#29205a,#153b59 55%,#17443e);border:1px solid #557c9d;box-shadow:0 15px 38px #0004}
+.innings-label{color:#8cf5ff}
+.bigscore{background:linear-gradient(90deg,#fff,#b8f7ff 40%,#caff73);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 30px #5ceaff20}
+.teams{gap:14px}
+.teambox{background:linear-gradient(145deg,#19264a,#151b37);border-color:#424d7c;transition:.2s}
+.teambox.active{border-color:#c6ff62;box-shadow:0 0 0 1px #c6ff6233,0 0 25px #c6ff6219;background:linear-gradient(145deg,#263b45,#1b2540)}
+.teamscore{color:#d5ff79}
+.runbtn{background:linear-gradient(145deg,#2b3964,#20294c);border-color:#596894;box-shadow:0 7px 16px #0003;transition:.15s}
+.runbtn:hover{transform:translateY(-3px);filter:brightness(1.2);box-shadow:0 12px 22px #0005}
+.runbtn.four{background:linear-gradient(145deg,#146e67,#174d62);border-color:#36d9b6;color:#d4fff1}
+.runbtn.six{background:linear-gradient(145deg,#85621d,#58421d);border-color:#f5c75c;color:#fff1b7}
+.runbtn.wicket{background:linear-gradient(145deg,#87334f,#54243f);border-color:#ff739b;color:#ffe0e8}
+.ball{background:linear-gradient(145deg,#3a4b78,#263452);border:1px solid #56678d}
+.ball.boundary{background:linear-gradient(145deg,#167c60,#155b56);color:#d7ffec;border-color:#45d7a8}
+.ball.wicket{background:linear-gradient(145deg,#9a3658,#54233d);color:#ffe0e8;border-color:#ff789b}
+.live{color:#caff69;text-shadow:0 0 15px #b5ff5c55}
+.result{background:radial-gradient(circle at 50% 0,#3c9d7255,transparent 45%),linear-gradient(145deg,#1b2144,#11172f)}
+.trophy{font-size:58px;filter:drop-shadow(0 8px 20px #ffdb5870);animation:trophyFloat 2s ease-in-out infinite}
+@keyframes trophyFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.footer{color:#8893b7}
+@media(max-width:650px){.hero{padding:15px 0 22px}.hero h2{letter-spacing:-1.8px}.score-hero{padding:17px}.card{border-radius:18px}}
+</style>
+
+<style>
+.scoretable{width:100%;border-collapse:collapse;min-width:390px;font-size:12px}.scoretable th{color:#9fb4d1;text-align:left;font-size:10px;letter-spacing:1px;padding:10px 8px;border-bottom:1px solid #48557e}.scoretable td{padding:11px 8px;border-bottom:1px solid #ffffff12}.scoretable td:not(:first-child),.scoretable th:not(:first-child){text-align:center}.scoretable tr.active-batter td:first-child{color:#d6ff75;font-weight:900}.out-tag{color:#ff9aad;font-size:10px}.notout-tag{color:#a9f5ce;font-size:10px}.history-item{padding:12px 0;border-bottom:1px solid #ffffff15;line-height:1.5}.history-item:last-child{border:0}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">XI</div><div><h1>GULLY XI</h1><small>STREET CRICKET, SORTED.</small></div></div><div class="pill">● MATCH DAY</div></header>
+
+<section id="authPanel" class="card" style="max-width:560px;margin:0 auto 18px">
+ <div class="section-title"><h3>🔐 GULLY XI account</h3><span class="sub">Sign in to sync history</span></div>
+ <p class="sub" style="line-height:1.5">Sign in on any phone to see the same shared match history. Create an account once, then use the same email and password on your other devices.</p>
+ <div class="grid">
+  <div class="field"><label>EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field"><label>PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+ </div>
+ <div class="extras" style="margin-top:12px"><button class="btn primary" id="loginBtn">LOG IN</button><button class="btn" id="signupBtn">CREATE ACCOUNT</button></div>
+ <div id="authMessage" class="setup-note" aria-live="polite"></div>
+ <div id="signedInBar" class="hidden" style="margin-top:12px"><span id="signedInEmail" class="chip"></span> <button class="btn ghost" id="logoutBtn">LOG OUT</button></div>
+</section>
+
+<section class="hero"><div class="eyebrow">YOUR GROUND. YOUR RULES.</div><h2>Every run<br>has a story.</h2><p>Create teams, keep the score and settle the bragging rights. Your gully cricket match deserves a proper scoreboard.</p></section>
+
+<section id="setup" class="card">
+ <div class="section-title"><h3>01 / Set up your match</h3><span class="sub">Let's get playing</span></div>
+ <div class="grid">
+  <div class="field"><label>MATCH NAME</label><input id="matchName" placeholder="e.g. Sunday Showdown"></div>
+  <div class="field"><label>OVERS PER INNINGS</label><select id="overs"><option>2</option><option>3</option><option selected>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select></div>
+ </div>
+ <div class="field" style="margin-top:17px"><label>ADD PLAYER NAMES</label><div class="addrow"><input id="playerName" placeholder="Enter a player's name"><button class="btn primary" id="addPlayer">+ ADD</button></div></div>
+ <div id="playerList" class="players"></div>
+ <div class="setup-note"><strong style="color:#caff69">SQUAD BUILDER</strong> · <span id="playerCount">0 players added</span><br>Add at least 4 players. Teams will be shuffled randomly and kept as balanced as possible. Odd numbers? One team will have one extra player.</div>
+ <button class="btn primary full" id="makeTeams">SHUFFLE TEAMS & START MATCH →</button>
+</section>
+
+<section id="game" class="hidden">
+ <div class="match-head"><div><div class="live">● MATCH IN PROGRESS</div><div id="gameName" class="sub" style="margin-top:5px"></div></div><button class="btn ghost" id="resetMatch">New match</button></div>
+ <div class="score-hero">
+  <div class="innings-label" id="inningsLabel">1ST INNINGS · TEAM A BATTING</div>
+  <div class="bigscore"><span id="runs">0</span><span>/</span><span id="wickets">0</span></div>
+  <div class="overs"><span id="overText">0.0</span> overs <span id="limitText"></span></div>
+  <div class="score-meta"><span>RUN RATE <b id="rr">0.00</b></span><span id="targetMeta" class="hidden">TARGET <b id="target">0</b></span><span id="needMeta" class="hidden">NEED <b id="need">0</b> RUNS</span></div>
+ </div>
+ <div class="teams">
+  <div class="teambox active" id="teamBox0"><div class="teamname" id="teamName0">TEAM A</div><div class="teamscore" id="teamScore0">0/0</div><div class="teamplayers" id="teamPlayers0"></div></div>
+  <div class="teambox" id="teamBox1"><div class="teamname" id="teamName1">TEAM B</div><div class="teamscore" id="teamScore1">Yet to bat</div><div class="teamplayers" id="teamPlayers1"></div></div>
+ </div>
+ <div class="card panelgap">
+  <div class="section-title"><h3>🏏 At the crease</h3><span class="sub">One batter at a time · gully rules</span></div>
+  <div class="grid">
+   <div class="field"><label>CURRENT BATTER</label><select id="currentBatter"></select></div>
+   <div class="field"><label>BATTER STATUS</label><div id="batterStatus" class="chip" style="display:inline-flex;margin-top:2px">Ready to play</div></div>
+  </div>
+ </div>
+ <div class="card panelgap">
+  <div class="section-title"><h3>📊 Batting scorecard</h3><span class="sub">Runs · balls · 4s · 6s</span></div>
+  <div id="battingCard" style="overflow-x:auto"></div>
+ </div>
+ <div class="card">
+  <div class="section-title"><h3>Tap to add runs</h3><span class="sub">Scoring controls</span></div>
+  <div class="controls">
+   <button class="runbtn" data-run="0">0<small>DOT</small></button><button class="runbtn" data-run="1">1<small>RUN</small></button><button class="runbtn" data-run="2">2<small>RUNS</small></button><button class="runbtn" data-run="3">3<small>RUNS</small></button>
+   <button class="runbtn four" data-run="4">4<small>FOUR</small></button><button class="runbtn six" data-run="6">6<small>SIX</small></button><button class="runbtn wicket" id="wicketBtn">W<small>WICKET</small></button><button class="runbtn" id="wideBtn">WD<small>WIDE +1</small></button>
+  </div>
+  <div class="extras"><button class="btn" id="noBallBtn">No-ball +1</button></div>
+ </div>
+ <div class="card panelgap"><div class="section-title"><h3>Recent deliveries</h3><button class="btn ghost" id="undoBtn">↶ Undo last</button></div><div id="feed" class="feed"><span class="sub">No balls yet.</span></div></div>
+ <div class="card panelgap"><div class="section-title"><h3>Match controls</h3><span class="sub">Keep it fair</span></div><div class="extras"><button class="btn primary" id="nextInnings">Finish innings →</button><button class="btn ghost" id="endMatch">End match</button></div><p class="setup-note">Wicket rule: an out player cannot bat again. This starter version tracks team totals and wickets; individual batting/bowling stats can be added next.</p></div>
+</section>
+
+<section id="result" class="card hidden result"><div class="trophy">🏆</div><div class="eyebrow">FULL TIME</div><h2 id="winnerTitle">TEAM A WINS!</h2><p id="resultText"></p>
+ <div class="field" style="max-width:360px;margin:18px auto;text-align:left"><label>⭐ PLAYER OF THE MATCH</label><select id="potmSelect"></select><button class="btn primary full" id="savePotm">SAVE AWARD</button><div id="potmSaved" class="sub" style="margin-top:8px"></div></div>
+ <button class="btn primary" id="playAgain">SET UP ANOTHER MATCH</button></section>
+<section id="historyPanel" class="card panelgap"><div class="section-title"><h3>🏆 Shared match history</h3><span class="sub">Synced across devices</span></div><div id="historyList" class="sub">Your completed matches will appear here on this device.</div></section>
+<div class="footer">GULLY XI · MADE FOR THE LOVE OF THE GAME · CLOUD SYNC READY</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let players=[],teams=[],teamNames=["TEAM A","TEAM B"],oversLimit=5,innings=0,scores=[],history=[],events=[],matchName="",batting=[],currentBatter="",tossText="",matchHistory=[];
+
+const saveKey="gullyxi_v2";
+const firebaseConfig = {
+  apiKey: "AIzaSyDUi8hBnL2UMGTFUNDev3n-2G4Psjt09Hw",
+  authDomain: "gully-f7b7a.firebaseapp.com",
+  projectId: "gully-f7b7a",
+  storageBucket: "gully-f7b7a.firebasestorage.app",
+  messagingSenderId: "1023091325919",
+  appId: "1:1023091325919:web:1636423fca054cafb3a26a",
+  measurementId: "G-HWRSP65XJ7"
+};
+let auth=null, db=null, currentUser=null, sharedMatches=[], pendingMatch=null;
+const ADMIN_UID = "hMZ2HIT93cfHr2rrWt805DvjG5h2";
+let cloudReady=false, historyUnsubscribe=null;
+function initFirebase(){
+  if(!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("PASTE_") ||
+     firebaseConfig.projectId.startsWith("PASTE_")){
+    $("authMessage").textContent="Firebase is not connected yet. We'll add your Firebase project details here in the next step.";
+    return;
+  }
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth=firebase.auth(); db=firebase.firestore(); cloudReady=true;
+    auth.onAuthStateChanged(async user=>{
+      currentUser=user||null;
+      $("signedInBar").classList.toggle("hidden",!user);
+      $("signedInEmail").textContent=user?user.email:"";
+      $("loginBtn").classList.toggle("hidden",!!user);
+      $("signupBtn").classList.toggle("hidden",!!user);
+      $("authEmail").classList.toggle("hidden",!!user);
+      $("authPassword").classList.toggle("hidden",!!user);
+      if(user){
+        $("authMessage").textContent="You're signed in. Shared history is syncing.";
+        $("setup").classList.remove("hidden");
+        subscribeSharedHistory();
+      }else{
+        $("authMessage").textContent="Log in or create an account to access shared match history.";
+        $("setup").classList.add("hidden");
+        $("game").classList.add("hidden");
+        $("result").classList.add("hidden");
+        sharedMatches=[]; renderHistory();
+      }
+    });
+  }catch(err){$("authMessage").textContent="Firebase setup error: "+err.message;}
+}
+function subscribeSharedHistory(){
+  if(!db || !currentUser) return;
+  if(historyUnsubscribe){historyUnsubscribe();historyUnsubscribe=null;}
+  historyUnsubscribe=db.collection("matches").orderBy("createdAt","desc").limit(200)
+    .onSnapshot(snap=>{
+      sharedMatches=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderHistory();
+    },err=>{
+      $("historyList").textContent="Couldn't load shared history: "+err.message;
+    });
+}
+async function createSharedMatch(record){
+  if(!db || !currentUser){alert("Please log in before saving a match.");return;}
+  try{
+    await db.collection("matches").add({
+      ...record,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      createdBy: currentUser.uid,
+      createdByEmail: currentUser.email || ""
+    });
+    subscribeSharedHistory();
+    $("potmSaved").textContent="✓ Match saved to shared GULLY XI history.";
+  }catch(err){alert("Couldn't save the match: "+err.message);}
+}
+async function deleteSharedMatch(id){
+  if(!currentUser || currentUser.uid!==ADMIN_UID){alert("Only the GULLY XI admin can delete match records.");return;}
+  if(!confirm("Permanently delete this match record?"))return;
+  try{await db.collection("matches").doc(id).delete();subscribeSharedHistory();}
+  catch(err){alert("Delete failed: "+err.message);}
+}
+async function signInOrCreate(mode){
+  if(!auth){$("authMessage").textContent="Firebase isn't connected yet. We'll configure it after you create your Firebase project.";return;}
+  const email=$("authEmail").value.trim(), password=$("authPassword").value;
+  if(!email || !password){$("authMessage").textContent="Enter your email and password.";return;}
+  try{
+    $("authMessage").textContent=mode==="login"?"Logging in…":"Creating account…";
+    if(mode==="login") await auth.signInWithEmailAndPassword(email,password);
+    else await auth.createUserWithEmailAndPassword(email,password);
+  }catch(err){$("authMessage").textContent=err.message;}
+}
+$("loginBtn").onclick=()=>signInOrCreate("login");
+$("signupBtn").onclick=()=>signInOrCreate("signup");
+$("logoutBtn").onclick=()=>auth&&auth.signOut();
+
+function freshScore(){return {runs:0,wickets:0,balls:0,legalBalls:0}}
+function freshBatting(){return teams.map(t=>t.map(name=>({name,runs:0,balls:0,fours:0,sixes:0,out:false})))}
+function save(){try{localStorage.setItem(saveKey,JSON.stringify({players,teams,teamNames,oversLimit,innings,scores,history,events,matchName,batting,currentBatter,tossText,matchHistory,screen:$("game").classList.contains("hidden")?"setup":$("result").classList.contains("hidden")?"game":"result"}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(saveKey)||"null");if(!d)return;players=d.players||[];teams=d.teams||[];teamNames=d.teamNames||["TEAM A","TEAM B"];oversLimit=d.oversLimit||5;innings=d.innings||0;scores=d.scores||[];history=d.history||[];events=d.events||[];matchName=d.matchName||"";batting=d.batting||[];currentBatter=d.currentBatter||"";tossText=d.tossText||"";matchHistory=[];renderPlayers();renderHistory();if(teams.length&&scores.length){$("setup").classList.add("hidden");$("game").classList.remove("hidden");render()} }catch(e){}}
+function renderPlayers(){$("playerList").innerHTML="";$("playerCount").textContent=players.length+" player"+(players.length===1?"":"s")+" added";players.forEach((p,i)=>{const s=document.createElement("span");s.className="chip";s.textContent=p;const b=document.createElement("button");b.textContent="×";b.setAttribute("aria-label","Remove "+p);b.onclick=()=>{players.splice(i,1);renderPlayers()};s.appendChild(b);$("playerList").appendChild(s)})}
+function addPlayer(){const v=$("playerName").value.trim();if(!v)return;if(players.some(p=>p.toLowerCase()===v.toLowerCase())){alert("That player is already on the list.");return}players.push(v);$("playerName").value="";renderPlayers();$("playerName").focus()}
+$("addPlayer").onclick=addPlayer;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function promptTeamNames(){const a=prompt("Name for Team A?","TEAM A");if(a===null)return false;const b=prompt("Name for Team B?","TEAM B");if(b===null)return false;teamNames=[a.trim()||"TEAM A",b.trim()||"TEAM B"];return true}
+$("makeTeams").onclick=()=>{if(!currentUser){alert("Please log in first.");return}if(players.length<4){alert("Add at least 4 players to create two teams.");return}if(!promptTeamNames())return;const order=shuffle(players);teams=[order.filter((_,i)=>i%2===0),order.filter((_,i)=>i%2===1)];oversLimit=+$("overs").value;matchName=$("matchName").value.trim()||"Gully Cricket Match";const tossWinner=confirm(teamNames[0]+" won the toss? Tap OK for "+teamNames[0]+", Cancel for "+teamNames[1]+".");const tossTeam=tossWinner?0:1;const batFirst=confirm(teamNames[tossTeam]+" won the toss. Choose OK to bat first, or Cancel to field.");const first=tossTeam===0?(batFirst?0:1):(batFirst?1:0);teams=first===0?teams:[teams[1],teams[0]];teamNames=first===0?teamNames:[teamNames[1],teamNames[0]];tossText=teamNames[0]+" won the toss and chose to bat";innings=0;scores=[freshScore(),freshScore()];history=[];events=[];batting=freshBatting();currentBatter=batting[0][0].name; $("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render();save()};
+function snapshot(){history.push(JSON.stringify({scores,innings,events,batting,currentBatter}));if(history.length>100)history.shift()}
+function currentBat(){return batting[innings]?.find(p=>p.name===currentBatter&&!p.out)||null}
+function nextAvailable(){return batting[innings]?.find(p=>!p.out)?.name||""}
+function addEvent(label,runs,legal=true,wicket=false){if(isOver()||isFinished())return;const batter=currentBat();if(!batter){alert("No eligible batter is selected.");return}document.body.classList.remove("score-flash");void document.body.offsetWidth;document.body.classList.add("score-flash");snapshot();const s=scores[innings];s.runs+=runs;if(legal){s.balls++;s.legalBalls++;batter.balls++}if(label==="4")batter.fours++;if(label==="6")batter.sixes++;if(label==="WD"||label==="NB"){}else if(!wicket)batter.runs+=runs;if(wicket){s.wickets++;batter.out=true;currentBatter=nextAvailable()}events.unshift({label,innings,batter:batter.name});render();save();if(checkChase())finish(true);else if(wicket&&!currentBatter){finishInningsAuto()}else if(isOver())finishInningsAuto()}
+function isOver(){return scores[innings].legalBalls>=oversLimit*6}
+function isFinished(){return $("result").classList.contains("hidden")===false}
+function checkChase(){return innings===1&&scores[1].runs>scores[0].runs}
+function finishInningsAuto(){if(innings===0){alert("Innings completed! Start the second innings.");}else finish(false)}
+function renderScorecard(){const rows=batting[innings]||[];let out='<table class="scoretable"><thead><tr><th>BATTER</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>STATUS</th></tr></thead><tbody>';rows.forEach(p=>{out+='<tr class="'+(p.name===currentBatter?'active-batter':'')+'"><td>'+escapeHTML(p.name)+'</td><td><b>'+p.runs+'</b></td><td>'+p.balls+'</td><td>'+p.fours+'</td><td>'+p.sixes+'</td><td><span class="'+(p.out?'out-tag':'notout-tag')+'">'+(p.out?'OUT':'NOT OUT')+'</span></td></tr>'});out+='</tbody></table>';$("battingCard").innerHTML=out}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const s=scores[innings];$("gameName").textContent=matchName+" · "+tossText;$("inningsLabel").textContent=(innings===0?"1ST":"2ND")+" INNINGS · "+teamNames[innings]+" BATTING";$("runs").textContent=s.runs;$("wickets").textContent=s.wickets;$("overText").textContent=Math.floor(s.legalBalls/6)+"."+(s.legalBalls%6);$("limitText").textContent="/ "+oversLimit+" overs";$("rr").textContent=s.legalBalls?(s.runs/(s.legalBalls/6)).toFixed(2):"0.00";$("targetMeta").classList.toggle("hidden",innings===0);$("needMeta").classList.toggle("hidden",innings===0);if(innings===1){$("target").textContent=scores[0].runs+1;$("need").textContent=Math.max(0,scores[0].runs+1-s.runs)}
+for(let i=0;i<2;i++){$("teamName"+i).textContent=teamNames[i]+(i===innings?" · BATTING":"");$("teamScore"+i).textContent=i===0||innings===1?scores[i].runs+"/"+scores[i].wickets:(innings===0?"Yet to bat":scores[i].runs+"/"+scores[i].wickets);$("teamPlayers"+i).textContent=teams[i].join(" · ");$("teamBox"+i).classList.toggle("active",i===innings)}
+const select=$("currentBatter");select.innerHTML="";(batting[innings]||[]).filter(p=>!p.out).forEach(p=>{const o=document.createElement("option");o.value=p.name;o.textContent=p.name;if(p.name===currentBatter)o.selected=true;select.appendChild(o)});if(!currentBatter){select.innerHTML='<option value="">No batters left</option>'}select.disabled=(batting[innings]||[]).filter(p=>!p.out).length<=1; $("batterStatus").textContent=currentBatter?currentBatter+" is batting":"All players out";renderScorecard();
+$("feed").innerHTML="";events.filter(e=>e.innings===innings).slice(0,24).reverse().forEach(e=>{const b=document.createElement("span");b.className="ball "+(e.label==="W"?"wicket":e.label==="4"||e.label==="6"?"boundary":"");b.textContent=e.label;$("feed").appendChild(b)});if(!events.some(e=>e.innings===innings))$("feed").textContent="No balls yet.";$("nextInnings").textContent=innings===0?"Finish 1st innings →":"Finish match →"}
+$("currentBatter").onchange=e=>{currentBatter=e.target.value;render();save()};
+document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>addEvent(b.dataset.run,+b.dataset.run,true,false));
+$("wicketBtn").onclick=()=>{if(!currentBat()){alert("No batter is available.");return}addEvent("W",0,true,true)};
+$("wideBtn").onclick=()=>addEvent("WD",1,false,false);$("noBallBtn").onclick=()=>addEvent("NB",1,false,false);
+$("undoBtn").onclick=()=>{if(!history.length){alert("Nothing to undo.");return}const d=JSON.parse(history.pop());scores=d.scores;innings=d.innings;events=d.events;batting=d.batting;currentBatter=d.currentBatter;render();save()};
+$("nextInnings").onclick=()=>{if(innings===0){if(!confirm("Finish "+teamNames[0]+"'s innings and start "+teamNames[1]+"'s chase?"))return;snapshot();innings=1;currentBatter=nextAvailable();if(!currentBatter)currentBatter=batting[1].find(p=>!p.out)?.name||"";render();save()}else finish(false)};
+function finish(chased){const a=scores[0].runs,b=scores[1].runs;let title,detail,winner;if(b>a){title=teamNames[1]+" WINS!";detail=teamNames[1]+" won by "+Math.max(0,teams[1].length-scores[1].wickets)+" wicket(s).";winner=teamNames[1]}else if(a>b){title=teamNames[0]+" WINS!";detail=teamNames[0]+" won by "+(a-b)+" run(s).";winner=teamNames[0]}else{title="IT'S A TIE!";detail="Both teams finished on "+a+" runs.";winner="Tie"}$("winnerTitle").textContent=title;$("resultText").textContent=detail+" Final score: "+teamNames[0]+" "+a+"/"+scores[0].wickets+" · "+teamNames[1]+" "+b+"/"+scores[1].wickets;$("potmSelect").innerHTML="";players.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;$("potmSelect").appendChild(o)});pendingMatch={name:matchName,winner,score:teamNames[0]+" "+a+"/"+scores[0].wickets+" · "+teamNames[1]+" "+b+"/"+scores[1].wickets,date:new Date().toLocaleString(),potm:"To be awarded",teamNames:[...teamNames],teams:teams.map(t=>[...t]),overs:oversLimit,scorecard:batting.map(side=>side.map(p=>({...p}))),inningsScores:scores.map(s=>({...s})),toss:tossText};$("game").classList.add("hidden");$("result").classList.remove("hidden");$("potmSaved").textContent="Choose Player of the Match, then save this match to the shared history.";save()}
+$("savePotm").onclick=async()=>{if(!pendingMatch){alert("No finished match is waiting to be saved.");return}pendingMatch.potm=$("potmSelect").value||"Not awarded";await createSharedMatch(pendingMatch);pendingMatch=null;save()};
+function renderHistory(){
+ const rows=sharedMatches;
+ if(!currentUser){$("historyList").textContent="Log in to view the shared match history.";return}
+ if(!rows.length){$("historyList").textContent="No matches have been saved yet. Be the first to add one!";return}
+ $("historyList").innerHTML=rows.map(m=>{
+   const admin=currentUser && currentUser.uid===ADMIN_UID;
+   const del=admin?'<button class="btn danger" data-delete="'+escapeHTML(m.id)+'" style="margin-top:8px">Delete record (admin)</button>':"";
+   return '<div class="history-item"><b>'+escapeHTML(m.name||"Gully Cricket Match")+'</b> · '+escapeHTML(m.date||"Date unavailable")+'<br><span style="color:#caff69">'+escapeHTML(m.winner||"Result")+'</span> — '+escapeHTML(m.score||"")+'<br><span>⭐ Player of the Match: '+escapeHTML(m.potm||"Not recorded")+'</span>'+del+'</div>';
+ }).join("");
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteSharedMatch(b.dataset.delete));
+}
+$("endMatch").onclick=()=>{if(confirm("End the match and show the result?"))finish(false)};
+$("resetMatch").onclick=()=>{if(confirm("Start a new match? The current match will be replaced.")){localStorage.removeItem(saveKey);location.reload()}};
+$("playAgain").onclick=()=>{localStorage.removeItem(saveKey);location.reload()};
+load();
+initFirebase();
+</script>
+</body></html>
